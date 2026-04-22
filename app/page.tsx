@@ -14,7 +14,7 @@ export default function Home() {
         <section className="w-full min-h-screen pt-24">
           <HeroSection />
           <FeaturedPosts />
-          <NewsletterCta />
+          {/* <NewsletterCta /> */}
         </section>
       </main>
       <Footer />
