@@ -127,4 +127,12 @@
   html {
     @apply font-sans;
   }
+  .navbar{
+    @apply bg-background 
+  }
+  .navbar-home
+  {
+    @apply text-primary font-bold text-xl
+  }
+  
 }
