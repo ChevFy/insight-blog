@@ -10,15 +10,25 @@ import {
     NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu"
 import Link from "next/link"
-import { ChevronDown, LogIn, Menu, X } from "lucide-react"
+import Image from "next/image"
+import { ChevronDown, LogIn, LogOut, Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Field } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import type { Session } from "next-auth"
+import { signOut } from "next-auth/react"
 
-export default function Navbar() {
+
+export default function Navbar(
+    { session }: { session: Session | null }
+) {
     const [open, setOpen] = useState(false)
     const [categoryOpen, setCategoryOpen] = useState(false)
+
+    let isAuth = false
+    if (session)
+        isAuth = true
 
     return (
         <nav className="navbar fixed top-0 left-0 z-50 w-full h-15 border-b">
@@ -57,14 +67,39 @@ export default function Navbar() {
 
                 <div className="hidden lg:flex gap-3 items-center">
                     <ThemeToggle />
-                    <Button asChild>
-                        <Link href="/sign-in">
-                            <LogIn />
-                            <span className="text-l font-bold">Sign-In</span>
-                        </Link>
-                    </Button>
+                    {isAuth ? (
+                        <div className="flex items-center gap-3">
+                            <Link href="/profile" className="flex items-center gap-3">
+                                {session?.user?.image ? (
+                                    <Image
+                                        src={session.user.image}
+                                        alt={session.user.name ?? "User avatar"}
+                                        width={36}
+                                        height={36}
+                                        className="h-9 w-9 rounded-full border object-cover"
+                                    />
+                                ) : (
+                                    <div className="h-9 w-9 rounded-full border bg-muted flex items-center justify-center text-sm font-medium select-none">
+                                        {session?.user?.name?.[0]?.toUpperCase() ?? "?"}
+                                    </div>
+                                )}
+                                <span className="text-sm font-medium max-w-[140px] truncate">
+                                    {session?.user?.name}
+                                </span>
+                            </Link>
+                            <Button variant="outline" size="icon" onClick={() => signOut({ redirectTo: "/" })} aria-label="Sign out">
+                                <LogOut />
+                            </Button>
+                        </div>
+                    ) : (
+                        <Button asChild>
+                            <Link href="/sign-in">
+                                <LogIn />
+                                <span className="text-l font-bold">Sign-In</span>
+                            </Link>
+                        </Button>
+                    )}
                 </div>
-
                 <div className="flex lg:hidden items-center gap-2">
                     <ThemeToggle />
                     <Button
@@ -100,9 +135,8 @@ export default function Navbar() {
                             >
                                 Category
                                 <ChevronDown
-                                    className={`h-4 w-4 transition-transform ${
-                                        categoryOpen ? "rotate-180" : ""
-                                    }`}
+                                    className={`h-4 w-4 transition-transform ${categoryOpen ? "rotate-180" : ""
+                                        }`}
                                 />
                             </button>
                             {categoryOpen && (
@@ -120,14 +154,48 @@ export default function Navbar() {
                             )}
                         </div>
                         <Link href="/" onClick={() => setOpen(false)}>
-                            About 
+                            About
                         </Link>
-                        <Button asChild className="w-full mt-2">
-                            <Link href="/sign-in" onClick={() => setOpen(false)}>
-                                <LogIn />
-                                <span className="font-bold">Sign-In</span>
-                            </Link>
-                        </Button>
+
+                        <div className="border-t pt-3 mt-1">
+                            {isAuth ? (
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-2">
+                                        {session?.user?.image ? (
+                                            <Image
+                                                src={session.user.image}
+                                                alt={session.user.name ?? "User avatar"}
+                                                width={32}
+                                                height={32}
+                                                className="h-8 w-8 rounded-full border object-cover"
+                                            />
+                                        ) : (
+                                            <div className="h-8 w-8 rounded-full border bg-muted flex items-center justify-center text-sm font-medium select-none">
+                                                {session?.user?.name?.[0]?.toUpperCase() ?? "?"}
+                                            </div>
+                                        )}
+                                        <span className="text-sm font-medium max-w-[160px] truncate">
+                                            {session?.user?.name}
+                                        </span>
+                                    </div>
+                                    <Button
+                                        variant="outline"
+                                        size="icon"
+                                        onClick={() => { signOut({ redirectTo: "/" }); setOpen(false) }}
+                                        aria-label="Sign out"
+                                    >
+                                        <LogOut />
+                                    </Button>
+                                </div>
+                            ) : (
+                                <Button asChild className="w-full">
+                                    <Link href="/sign-in" onClick={() => setOpen(false)}>
+                                        <LogIn />
+                                        <span className="font-bold">Sign-In</span>
+                                    </Link>
+                                </Button>
+                            )}
+                        </div>
                     </div>
                 </div>
             )}

@@ -2,13 +2,17 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { HeroSection } from "@/components/home/hero-section";
 import { FeaturedPosts } from "@/components/home/featured-posts";
-import { NewsletterCta } from "@/components/home/newsletter-cta";
+import { auth } from "@/app/auth";
 
-export default function Home() {
+
+export default async function Home() {
+  const session = await auth()
+  console.log(session)
+
   return (
     <>
       <header>
-        <Navbar />
+        <Navbar session={session} />
       </header>
       <main>
         <section className="w-full min-h-screen pt-24">
