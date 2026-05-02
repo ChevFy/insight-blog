@@ -15,3 +15,14 @@ export const Role = {
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
+
+
+export const Category = {
+  TECHNOLOGY: 'TECHNOLOGY',
+  DESIGN: 'DESIGN',
+  WRITING: 'WRITING',
+  LIFESTYLE: 'LIFESTYLE',
+  BUSINESS: 'BUSINESS'
+} as const
+
+export type Category = (typeof Category)[keyof typeof Category]
