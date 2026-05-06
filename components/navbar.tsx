@@ -39,7 +39,7 @@ export default function Navbar(
                     </Link>
 
                     <div className="hidden lg:flex items-center gap-3">
-                        <Link href="/">Blog</Link>
+                        <Link href="/post">Blog</Link>
                         <NavigationMenu>
                             <NavigationMenuList>
                                 <NavigationMenuItem>
@@ -58,12 +58,12 @@ export default function Navbar(
                     </div>
                 </div>
 
-                <div className="hidden md:block flex-1 max-w-sm">
+                {/* <div className="hidden md:block flex-1 max-w-sm">
                     <Field orientation="horizontal">
                         <Input type="search" placeholder="Search..." />
                         <Button>Search</Button>
                     </Field>
-                </div>
+                </div> */}
 
                 <div className="hidden lg:flex gap-3 items-center">
                     <ThemeToggle />

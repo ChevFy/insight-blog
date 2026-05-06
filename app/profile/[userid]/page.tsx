@@ -80,14 +80,14 @@ export default async function Page({
                   </div>
                 </div>
 
-                {isOwner && (
+                {/* {isOwner && (
                   <div className="flex gap-2">
                     <Button variant="outline" size="sm">
                       <Pencil className="size-4" />
                       Edit Profile
                     </Button>
                   </div>
-                )}
+                )} */}
               </div>
             </CardContent>
           </Card>
@@ -162,12 +162,14 @@ export default async function Page({
                               </Button>
                             </form>
                           )}
+                          {isOwner && 
                           <form action={deletePostAction}>
                             <input type="hidden" name="postId" value={post.id} />
                             <Button variant="destructive" size="sm" type="submit">
                               Delete
                             </Button>
                           </form>
+                          }
                         </div>
                       </div>
                     ))

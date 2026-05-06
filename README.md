@@ -1,36 +1,152 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Insight-Blog v0.9
+
+Insight-Blog is a modern blog platform built with Next.js for publishing, browsing, and managing articles. It supports authenticated users, category-based browsing, post creation, author profiles, cover image uploads, and responsive card-based layouts for desktop and mobile.
+
+## What It Can Do
+
+- Browse featured posts and the full blog feed
+- Filter posts by category
+- Paginate the post list
+- Read individual post pages
+- Sign in with Google or email/password
+- View author profile pages
+- Create new posts and save drafts
+- Upload and crop cover images before publishing
+- Support light/dark theme switching
+- Use responsive layouts for mobile and desktop
+
+## Tech Stack
+
+- [Next.js 16](https://nextjs.org/)
+- [React 19](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Prisma](https://www.prisma.io/)
+- PostgreSQL
+- [NextAuth v5](https://authjs.dev/)
+- [Supabase Storage](https://supabase.com/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [shadcn/ui](https://ui.shadcn.com/)
+- [Lucide React](https://lucide.dev/)
+- [Zod](https://zod.dev/)
+- [Argon2](https://github.com/ranisalt/node-argon2)
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Node.js 18+ or newer
+- pnpm
+- PostgreSQL database
+- Supabase project for image storage
+- Google OAuth credentials if you want Google sign-in
+
+### Environment Variables
+
+Create a `.env` file in the project root and set the required values:
+
+```env
+DATABASE_URL=
+DIRECT_URL=
+AUTH_SECRET=
+AUTH_GOOGLE_ID=
+AUTH_GOOGLE_SECRET=
+NEXT_PUBLIC_SUPABASE_URL=
+SUPABASE_SERVICE_ROLE_KEY=
+SUPABASE_BUCKET=post-covers
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Install Dependencies
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Generate Prisma Client
 
-## Learn More
+```bash
+pnpm exec prisma generate
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Run Database Migrations
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+pnpm exec prisma migrate dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Seed Sample Posts
 
-## Deploy on Vercel
+If you want sample content in the database, run:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+node prisma/seed.js
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Start the Development Server
+
+```bash
+pnpm dev
+```
+
+Then open:
+
+```text
+http://localhost:3000
+```
+
+## Available Scripts
+
+```bash
+pnpm dev
+pnpm build
+pnpm start
+pnpm lint
+```
+
+## Main Features by Area
+
+### Home Page
+
+- Hero section
+- Featured posts grid
+- Floating action button
+- Responsive navigation and footer
+
+### Blog Feed
+
+- Displays posts as large cards
+- Category filtering
+- Pagination
+- Dedicated post detail pages
+
+### Auth and Profiles
+
+- Google sign-in
+- Credentials-based sign-in
+- User profile pages
+- Session-aware navigation
+
+### Post Creation
+
+- Form for title, category, excerpt, and content
+- Draft saving
+- Cover image upload and crop workflow
+- Publish flow connected to the database
+
+## Project Notes
+
+- Prisma is used as the database layer and schema source of truth.
+- Cover images are stored through Supabase Storage.
+- The UI is built with a component-first approach using Tailwind CSS and shadcn/ui.
+- The app uses the Next.js App Router structure.
+
+## Folder Overview
+
+- `app/` - routes, pages, actions, and API handlers
+- `components/` - reusable UI and feature components
+- `lib/` - shared helpers, Prisma client, data, and Supabase utilities
+- `prisma/` - Prisma schema and seed script
+- `public/` - static assets
+
+## License
+
+No license has been specified yet.

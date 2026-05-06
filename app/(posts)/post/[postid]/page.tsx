@@ -67,9 +67,12 @@ export default async function Page(
 
                     <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                         <div>
-                            <span className="font-medium text-foreground">
+                            <Link
+                                href={`/profile/${post.author.id}`}
+                                className="font-medium text-foreground hover:text-primary hover:underline"
+                            >
                                 {post.author.name ?? "Anonymous"}
-                            </span>
+                            </Link>
                         </div>
                         <span className="hidden h-1 w-1 rounded-full bg-muted-foreground sm:inline-flex" />
                         <time dateTime={post.createdAt.toISOString()}>
