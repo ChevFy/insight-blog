@@ -12,7 +12,7 @@ let cached: SupabaseClient | null = null
 function getClient(): SupabaseClient {
     if (!SUPABASE_URL || !SERVICE_ROLE_KEY) {
         throw new Error(
-            "Supabase Storage env missing. ต้องตั้ง NEXT_PUBLIC_SUPABASE_URL และ SUPABASE_SERVICE_ROLE_KEY",
+            "Supabase Storage env missing. Please set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY",
         )
     }
     if (!cached) {
@@ -31,9 +31,9 @@ function pickExtension(file: File): string {
 }
 
 export async function uploadCoverImage(file: File, userId: string): Promise<string> {
-    if (file.size === 0) throw new Error("ไฟล์ว่าง")
-    if (file.size > MAX_BYTES) throw new Error("ไฟล์ใหญ่เกิน 5MB")
-    if (!file.type.startsWith("image/")) throw new Error("ต้องเป็นไฟล์รูปภาพ")
+    if (file.size === 0) throw new Error("File is empty")
+    if (file.size > MAX_BYTES) throw new Error("File is larger than 5MB")
+    if (!file.type.startsWith("image/")) throw new Error("File must be an image")
 
     const supabase = getClient()
     const ext = pickExtension(file)
@@ -45,6 +45,16 @@ export async function uploadCoverImage(file: File, userId: string): Promise<stri
     })
     if (error) throw new Error(`Upload failed: ${error.message}`)
 
-    const { data } = supabase.storage.from(BUCKET).getPublicUrl(path)
-    return data.publicUrl
+    return path
+}
+
+export function getCoverImagePublicUrl(coverImage: string): string {
+    if (coverImage.startsWith("http://") || coverImage.startsWith("https://")) {
+        return coverImage
+    }
+
+    const baseUrl = SUPABASE_URL?.replace(/\/$/, "")
+    if (!baseUrl) return coverImage
+
+    return `${baseUrl}/storage/v1/object/public/${BUCKET}/${coverImage}`
 }

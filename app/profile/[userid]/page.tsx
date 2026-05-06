@@ -4,15 +4,19 @@ import Footer from "@/components/footer"
 import { Card, CardContent } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { Button } from "@/components/ui/button"
+import Link from "next/link"
 import Image from "next/image"
 import { notFound } from "next/navigation"
 import { PrismaClient } from "@/lib/generated/prisma/client"
+import {
+  deletePostAction,
+  publishPostAction,
+} from "@/app/profile/[userid]/actions"
 import {
   CalendarDays,
   Mail,
   User,
   FileText,
-  MessageCircle,
   Pencil,
 } from "lucide-react"
 
@@ -122,9 +126,6 @@ export default async function Page({
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between">
                   <h2 className="text-lg font-semibold">Recent Posts</h2>
-                  <Button variant="outline" size="sm">
-                    View all
-                  </Button>
                 </div>
                 <Separator />
                 <div className="space-y-3">
@@ -137,18 +138,37 @@ export default async function Page({
                         <div>
                           <p className="font-medium">{post.title}</p>
                           <p className="text-xs text-muted-foreground">
-                            {post.publishedAt
-                              ? post.publishedAt.toLocaleDateString("en-US", {
-                                  year: "numeric",
-                                  month: "short",
-                                  day: "numeric",
-                                })
+                            {post.published
+                              ? post.publishedAt
+                                ? post.publishedAt.toLocaleDateString("en-US", {
+                                    year: "numeric",
+                                    month: "short",
+                                    day: "numeric",
+                                  })
+                                : "Published"
                               : "Draft"}
                           </p>
                         </div>
-                        <Button variant="outline" size="sm">
-                          Read
-                        </Button>
+                        <div className="flex items-center gap-2">
+                          {post.published ? (
+                            <Button variant="outline" size="sm" asChild>
+                              <Link href={`/post/${post.slug}`}>Read</Link>
+                            </Button>
+                          ) : (
+                            <form action={publishPostAction}>
+                              <input type="hidden" name="postId" value={post.id} />
+                              <Button variant="outline" size="sm" type="submit">
+                                Publish
+                              </Button>
+                            </form>
+                          )}
+                          <form action={deletePostAction}>
+                            <input type="hidden" name="postId" value={post.id} />
+                            <Button variant="destructive" size="sm" type="submit">
+                              Delete
+                            </Button>
+                          </form>
+                        </div>
                       </div>
                     ))
                   ) : (

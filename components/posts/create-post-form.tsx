@@ -92,11 +92,11 @@ export function CreatePostForm() {
         e.target.value = ""
         if (!file) return
         if (!file.type.startsWith("image/")) {
-            setError("ไฟล์ต้องเป็นรูปภาพ")
+            setError("File must be an image")
             return
         }
         if (file.size > MAX_IMAGE_BYTES) {
-            setError("ไฟล์ใหญ่เกิน 5MB")
+            setError("File is too large, max 5MB")
             return
         }
         setError(null)
@@ -120,9 +120,9 @@ export function CreatePostForm() {
     }
 
     function validate(): string | null {
-        if (!form.title.trim()) return "กรุณากรอก Title"
-        if (!form.category) return "กรุณาเลือก Category"
-        if (!form.content.trim()) return "กรุณากรอก Content"
+        if (!form.title.trim()) return "Please enter a title"
+        if (!form.category) return "Please select a category"
+        if (!form.content.trim()) return "Please enter content"
         return null
     }
 
@@ -139,7 +139,7 @@ export function CreatePostForm() {
             }
         }
         if (mode === "draft" && !form.title.trim()) {
-            setError("Draft ต้องมี Title")
+            setError("Draft must have a title")
             return
         }
         setError(null)
@@ -162,13 +162,13 @@ export function CreatePostForm() {
             }
             localStorage.removeItem(DRAFT_KEY)
             if (result.published) {
-                router.push(`/${result.slug}`)
+                router.push(`/post/${result.slug}`)
             } else {
                 router.refresh()
-                alert("บันทึก draft ลง database แล้ว")
+                alert("Draft saved to database")
             }
         } catch (err) {
-            setError(err instanceof Error ? err.message : "บันทึกไม่สำเร็จ")
+            setError(err instanceof Error ? err.message : "Save failed")
         } finally {
             setSubmitting(null)
         }
@@ -199,7 +199,7 @@ export function CreatePostForm() {
                         Post details
                     </p>
                     <h2 className="mt-2 text-2xl font-bold text-card-foreground">
-                        ข้อมูลบทความ
+                        Post details
                     </h2>
                 </div>
                 <div className="hidden rounded-full border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground sm:block">
@@ -213,7 +213,7 @@ export function CreatePostForm() {
                     <Input
                         id="title"
                         type="text"
-                        placeholder="ใส่ชื่อบทความของคุณ"
+                        placeholder="Enter your article title"
                         value={form.title}
                         onChange={(e) => update("title", e.target.value)}
                     />
@@ -226,7 +226,7 @@ export function CreatePostForm() {
                         onValueChange={(v) => update("category", v)}
                     >
                         <SelectTrigger id="category" className="w-full">
-                            <SelectValue placeholder="เลือกหมวดหมู่" />
+                            <SelectValue placeholder="Select a category" />
                         </SelectTrigger>
                         <SelectContent>
                             {CATEGORIES.map((c) => (
@@ -260,7 +260,7 @@ export function CreatePostForm() {
                                         onClick={() => fileInputRef.current?.click()}
                                     >
                                         <RefreshCw className="mr-2 h-4 w-4" />
-                                        เปลี่ยนรูป
+                                        Change image
                                     </Button>
                                     <Button
                                         type="button"
@@ -269,7 +269,7 @@ export function CreatePostForm() {
                                         onClick={() => update("coverImage", null)}
                                     >
                                         <Trash2 className="mr-2 h-4 w-4" />
-                                        ลบรูป
+                                        Remove image
                                     </Button>
                                 </div>
                             </div>
@@ -280,7 +280,7 @@ export function CreatePostForm() {
                                 className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed bg-muted/30 px-4 py-10 text-sm text-muted-foreground transition-colors hover:bg-muted/60"
                             >
                                 <ImagePlus className="h-6 w-6" />
-                                <span>เลือกรูปภาพ (≤ 5MB) แล้ว crop ก่อนใช้</span>
+                                <span>Choose an image (≤ 5MB) and crop before use</span>
                             </button>
                         )}
                         <input
@@ -298,7 +298,7 @@ export function CreatePostForm() {
                     <Textarea
                         id="excerpt"
                         rows={4}
-                        placeholder="สรุปสั้น ๆ ว่าบทความนี้พูดเรื่องอะไร"
+                        placeholder="Brief summary of what this article is about"
                         value={form.excerpt}
                         onChange={(e) => update("excerpt", e.target.value)}
                     />
@@ -309,7 +309,7 @@ export function CreatePostForm() {
                     <Textarea
                         id="content"
                         rows={12}
-                        placeholder="วางเนื้อหาหลักของบทความตรงนี้"
+                        placeholder="Enter the main content of your article here"
                         value={form.content}
                         onChange={(e) => update("content", e.target.value)}
                     />
@@ -329,7 +329,7 @@ export function CreatePostForm() {
                         onClick={clearDraft}
                         className="text-xs text-muted-foreground underline-offset-4 hover:underline"
                     >
-                        ล้าง draft
+                        Clear draft
                     </button>
                 ) : (
                     <span />

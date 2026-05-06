@@ -1,8 +1,8 @@
 'use client'
 
-import { useTheme } from 'next-themes'
 import { Moon, Sun } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useTheme } from '@/components/providers'
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()

@@ -3,6 +3,7 @@ import Footer from "@/components/footer";
 import { HeroSection } from "@/components/home/hero-section";
 import { FeaturedPosts } from "@/components/home/featured-posts";
 import { auth } from "@/app/auth";
+import FloatingButton from "@/components/floating-button";
 
 
 export default async function Home() {
@@ -18,7 +19,9 @@ export default async function Home() {
         <section className="w-full min-h-screen pt-24">
           <HeroSection />
           <FeaturedPosts />
+          <FloatingButton/>
           {/* <NewsletterCta /> */}
+    
         </section>
       </main>
       <Footer />

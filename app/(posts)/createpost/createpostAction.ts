@@ -35,7 +35,7 @@ function slugify(input: string): string {
 export async function createPostAction(formData: FormData): Promise<CreatePostResult> {
     const session = await auth()
     if (!session?.user?.id) {
-        return { ok: false, error: "ต้อง sign-in ก่อนสร้างโพสต์" }
+        return { ok: false, error: "You must sign in before creating a post" }
     }
 
     const parsed = inputSchema.safeParse({
@@ -46,7 +46,7 @@ export async function createPostAction(formData: FormData): Promise<CreatePostRe
         mode: formData.get("mode")?.toString() ?? "publish",
     })
     if (!parsed.success) {
-        return { ok: false, error: parsed.error.issues[0]?.message ?? "ข้อมูลไม่ถูกต้อง" }
+        return { ok: false, error: parsed.error.issues[0]?.message ?? "Invalid data" }
     }
 
     const { title, excerpt, content, categorySlug, mode } = parsed.data
@@ -54,16 +54,16 @@ export async function createPostAction(formData: FormData): Promise<CreatePostRe
     let category: Category | null = null
     if (categorySlug) {
         category = categoryFromSlug(categorySlug)
-        if (!category) return { ok: false, error: "หมวดหมู่ไม่ถูกต้อง" }
+        if (!category) return { ok: false, error: "Invalid category" }
     }
 
-    let coverUrl: string | null = null
+    let coverPath: string | null = null
     const cover = formData.get("cover")
     if (cover instanceof File && cover.size > 0) {
         try {
-            coverUrl = await uploadCoverImage(cover, session.user.id)
+            coverPath = await uploadCoverImage(cover, session.user.id)
         } catch (err) {
-            const msg = err instanceof Error ? err.message : "อัปโหลดรูปไม่สำเร็จ"
+            const msg = err instanceof Error ? err.message : "Image upload failed"
             return { ok: false, error: msg }
         }
     }
@@ -78,7 +78,7 @@ export async function createPostAction(formData: FormData): Promise<CreatePostRe
             slug,
             excerpt: excerpt ?? null,
             content,
-            coverImage: coverUrl,
+            coverImage: coverPath,
             category,
             published: isPublishing,
             publishedAt: isPublishing ? new Date() : null,

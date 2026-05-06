@@ -1,12 +1,15 @@
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import { CreatePostForm } from "@/components/posts/create-post-form"
+import { auth } from "@/app/auth"
 
-export default function Page() {
+export default async function Page() {
+    const session = await auth()
+
     return (
         <>
             <header>
-                <Navbar session={null} />
+                <Navbar session={session} />
             </header>
 
             <main>
